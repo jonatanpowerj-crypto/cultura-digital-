@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Plataforma interactiva de estudio para Cultura Digital II - Bachillerato" />
+  <title>Cultura Digital II · Estudio Interactivo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ====== FONDO DECORATIVO ====== -->
+  <div class="bg-blobs" aria-hidden="true">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+  </div>
+
+  <!-- ====== ENCABEZADO ====== -->
+  <header class="topbar">
+    <div class="brand" id="brandHome" role="button" tabindex="0">
+      <div class="brand-logo">CD<span>2</span></div>
+      <div class="brand-text">
+        <strong>Cultura Digital II</strong>
+        <small>Estudio Interactivo</small>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="hud" id="hud">
+        <div class="hud-item" title="Puntos">
+          <span class="hud-ico">⭐</span>
+          <span id="hudPoints">0</span>
+        </div>
+        <div class="hud-item" title="Nivel">
+          <span class="hud-ico">🏅</span>
+          <span id="hudLevel">Nv 1</span>
+        </div>
+        <div class="hud-item" title="Insignias">
+          <span class="hud-ico">🎖️</span>
+          <span id="hudBadges">0</span>
+        </div>
+      </div>
+      <button class="icon-btn" id="themeToggle" title="Cambiar tema" aria-label="Cambiar tema claro/oscuro">🌙</button>
+    </div>
+  </header>
+
+  <!-- ====== NAVEGACIÓN ====== -->
+  <nav class="tabbar" id="tabbar">
+    <button class="tab active" data-view="home">🏠 Inicio</button>
+    <button class="tab" data-view="units">📚 Unidades</button>
+    <button class="tab" data-view="exam">📝 Examen</button>
+    <button class="tab" data-view="badges">🏆 Logros</button>
+  </nav>
+
+  <!-- ====== CONTENEDOR PRINCIPAL ====== -->
+  <main id="app">
+
+    <!-- ---- VISTA: INICIO ---- -->
+    <section class="view active" id="view-home">
+      <div class="hero">
+        <div class="hero-text">
+          <span class="hero-kicker">Plataforma de estudio</span>
+          <h1>Domina <em>Cultura Digital II</em> jugando</h1>
+          <p>Resúmenes, flashcards, quizzes y un examen general con progreso guardado, niveles e insignias. Diseñado para repasar desde tu celular o computadora.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-go="units">Empezar a estudiar</button>
+            <button class="btn btn-ghost" data-go="exam">Tomar examen general</button>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="level-ring" id="levelRing">
+            <svg viewBox="0 0 120 120">
+              <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+              <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52"></circle>
+            </svg>
+            <div class="ring-center">
+              <strong id="ringLevel">1</strong>
+              <small>Nivel</small>
+            </div>
+          </div>
+          <div class="hero-stats">
+            <div><b id="statPoints">0</b><span>Puntos</span></div>
+            <div><b id="statTopics">0</b><span>Temas vistos</span></div>
+            <div><b id="statBadges">0</b><span>Insignias</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-block">
+        <div class="progress-head">
+          <span>Avance general del curso</span>
+          <span id="overallPct">0%</span>
+        </div>
+        <div class="progress-bar"><i id="overallBar"></i></div>
+      </div>
+
+      <h2 class="section-title">Tus unidades</h2>
+      <div class="unit-grid" id="homeUnits"></div>
+    </section>
+
+    <!-- ---- VISTA: UNIDADES (lista) ---- -->
+    <section class="view" id="view-units">
+      <h2 class="section-title">Unidades del curso</h2>
+      <div class="unit-grid" id="unitList"></div>
+    </section>
+
+    <!-- ---- VISTA: DETALLE DE UNIDAD ---- -->
+    <section class="view" id="view-unit">
+      <button class="back-link" data-go="units">← Volver a unidades</button>
+      <div class="unit-hero" id="unitHero"></div>
+
+      <div class="subtabs" id="unitSubtabs">
+        <button class="subtab active" data-sub="summary">📖 Resúmenes</button>
+        <button class="subtab" data-sub="cards">🃏 Flashcards</button>
+        <button class="subtab" data-sub="quiz">🎯 Quiz</button>
+      </div>
+
+      <div class="sub-panel active" id="panel-summary"></div>
+      <div class="sub-panel" id="panel-cards"></div>
+      <div class="sub-panel" id="panel-quiz"></div>
+    </section>
+
+    <!-- ---- VISTA: EXAMEN GENERAL ---- -->
+    <section class="view" id="view-exam">
+      <h2 class="section-title">Examen General</h2>
+      <div id="examIntro" class="exam-intro"></div>
+      <div id="examRunner"></div>
+    </section>
+
+    <!-- ---- VISTA: LOGROS ---- -->
+    <section class="view" id="view-badges">
+      <h2 class="section-title">Logros e insignias</h2>
+      <div class="level-summary" id="levelSummary"></div>
+      <div class="badge-grid" id="badgeGrid"></div>
+      <div class="danger-zone">
+        <button class="btn btn-danger" id="resetBtn">🗑️ Reiniciar mi progreso</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <span>Cultura Digital II · Material de repaso para bachillerato</span>
+  </footer>
+
+  <!-- ====== TOASTS / NOTIFICACIONES ====== -->
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
